@@ -120,35 +120,73 @@ Running them is a good way to confirm everything is set up correctly.
 3. Click the **PlayMode** tab, then **Run All**.
 
 Green checkmarks ✅ mean everything passed. A red ❌ means something failed. Take a
-screenshot and send it to the project owner.
+screenshot and send it to the other person working on the project.
 
 ---
 
 ## Making changes (the safe way)
 
-The most important rule: **never make changes directly on the `main` branch.** `main`
-is the copy of the game we know works. Always work on your own branch.
+Two people work on this project at the same time, so a few rules keep us from
+overwriting each other's work. The full rules are in the **Git Workflow** section of
+[`CLAUDE.md`](CLAUDE.md). Here's the short version.
 
-Using **GitHub Desktop**:
+**The golden rules**
 
-1. **Get the latest version first.** At the top, make sure **Current Branch** says
-   `main`, then click **Fetch origin** / **Pull origin**.
-2. **Create a branch.** Click **Current Branch → New Branch**. Name it with what you're
-   doing, for example `feature/new-citizen-art` or `fix/jump-too-high`.
+- **Never make changes directly on the `main` branch.** `main` is the copy of the
+  game we know works. Always work on your own branch.
+- **Always get the latest `main` before starting a new branch.**
+- **Keep branches small.** Try to finish and merge within a day or two.
+- **Say so in chat before you edit a scene or prefab** (for example, "I'm editing
+  Runner_Level1"), and again when you're done. Only one person edits a given scene or
+  prefab at a time, because Unity can't reliably combine two people's changes to the
+  same one.
+- **Never upgrade Unity** or click "upgrade project" unless both of you have agreed.
+
+**Step by step, using GitHub Desktop:**
+
+1. **Get the latest version first.** At the top, switch **Current Branch** to `main`,
+   then click **Fetch origin**, then **Pull origin** if it appears.
+2. **Create a branch.** Click **Current Branch → New Branch**. Name it after what
+   you're doing:
+   - `feature/...` for something new (for example, `feature/new-citizen-art`)
+   - `fix/...` for fixing a bug (for example, `fix/jump-too-high`)
+   - `docs/...` for changes only to documents like this one
 3. **Make your changes** in Unity. Save the scene with **Ctrl+S** (Windows) or
    **Cmd+S** (Mac).
-4. **Commit.** Back in GitHub Desktop, you'll see a list of changed files. At the
-   bottom left, write a short summary (like `Add new citizen sprite`) and click
-   **Commit to [your branch]**.
-5. **Push.** Click **Publish branch** (or **Push origin**) at the top.
-6. **Open a pull request.** GitHub Desktop will show a **Create Pull Request** button,
-   which opens the GitHub website. Describe what you changed and click **Create**. The
-   project owner will review it before it's added to `main`.
+4. **Check what changed before you commit.** In GitHub Desktop, look at the list of
+   changed files on the left:
+   - If `SampleScene.unity` or anything in `ProjectSettings` is listed and you didn't
+     mean to change it, right-click it → **Discard changes**. Unity sometimes edits
+     these on its own just from opening the project or pressing Play.
+   - Files ending in `.meta` are normal. Unity creates them automatically. **Always
+     commit a `.meta` file together with the file it belongs to.** They keep the links
+     between files from breaking.
+   - You should never see the `Library`, `Temp`, `Obj`, `Logs` or `UserSettings`
+     folders listed. If you do, don't commit them. Ask instead.
+5. **Commit.** At the bottom left, write a short summary (like `Add new citizen
+   sprite`) and click **Commit to [your branch]**.
+6. **Catch up with `main` if it moved.** If the other person merged something while
+   you were working, choose **Branch → Update from main** before opening your pull
+   request. Then press Play and run the tests again to make sure everything still works.
+7. **Push.** Click **Publish branch** (or **Push origin**) at the top.
+8. **Open a pull request.** Click **Create Pull Request**, which opens the GitHub
+   website. The description comes pre-filled with four headings. Fill them in:
+   - **What changed**
+   - **How to test it in Unity** (which scene to open, what to press, what you should see)
+   - **Test results**: the EditMode and PlayMode pass/fail numbers from the Test
+     Runner (see Step 6 above). Write "not run" if you didn't run them.
+   - **Open questions**: anything you're unsure about. "None" is fine.
+9. **Wait for the other person to approve it.** Every pull request needs one approval
+   from the *other* person before it's merged into `main`. Never approve your own.
 
-> 💡 It's normal for GitHub Desktop to show changes to files you didn't touch (such as
-> files ending in `.meta`). Unity creates and updates these automatically. **Always
-> commit `.meta` files along with the files they belong to.** They keep the project's
-> links between files from breaking.
+> 🛑 **If GitHub Desktop says there's a merge conflict, stop.** This means you both
+> changed the same thing. Don't pick a side. Ask the other person, and decide together
+> which version to keep.
+
+**Design decisions:** if you and the other person agree on how something in the game
+should work (a rule, a number, a new enemy), write it into
+[`Docs/GameDesign.md`](Docs/GameDesign.md) in the same pull request as the change
+that uses it.
 
 ---
 
@@ -161,6 +199,7 @@ Using **GitHub Desktop**:
 | Red error messages in the **Console** panel | Take a screenshot (**Window → General → Console**) and send it to the project owner. |
 | GitHub Desktop says "push rejected" or "permission denied" | You probably haven't been given access yet. Send your GitHub username to the project owner. |
 | Something got messed up and you want to start over | In GitHub Desktop, right-click the changed files → **Discard changes**. Anything already committed is safe in the history. |
+| GitHub Desktop says there's a merge conflict | Stop, and don't choose either version yourself. Message the other person and work out together which changes to keep. |
 
 ---
 
